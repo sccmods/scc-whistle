@@ -186,11 +186,18 @@ bool g_sndLogged[2] = {};
 bool g_warnedNet = false;
 int g_count = 0;
 
+DWORD g_soundGen = 0;  // scc::LevelGen() the cached sounds belong to
+
 void* WhistleSound(bool coopMap) {
     int i = coopMap ? 1 : 0;
+    DWORD gen = scc::LevelGen();
+    if (gen != g_soundGen) {
+        g_soundGen = gen;  // a map load may unload sound objects: look them up again
+        g_snd[0] = g_snd[1] = nullptr;
+    }
     if (!g_snd[i]) {
-        // Objects stay loaded once echelon.u (GI_Sticky_Camera's defaults) pulled them in; cache the pointer.
-        // FindObject only looks up existing names, so a miss costs nothing and is retried next whistle.
+        // Cached per map. FindObject only looks up existing names, so a miss costs nothing and is retried
+        // next whistle.
         __try {
             g_snd[i] = reinterpret_cast<FindObjectFn>(FN_FindObject)(nullptr, reinterpret_cast<void*>(-1),
                                                                      i ? kSoundCoop : kSound, 0);
@@ -461,9 +468,12 @@ bool Install() {
 // Re-reads this mod's INI and applies every setting that can change while the game runs.
 // Called by Conviction.Sync on the game thread, outside a running co-op match. Returns 1.
 // Every setting is read from g_cfg on the game thread (engine tick / whistle), so this is all it takes.
+// A key rebound while the new one is held down doesn't fire until it is pressed again.
 extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     if (!g_dir[0]) return 1;  // not loaded into the game
+    int oldKey = g_cfg.key;
     LoadConfig();
+    if (g_cfg.key != oldKey) g_prevKey = GameIsForeground() && g_cfg.key && (GetAsyncKeyState(g_cfg.key) & 0x8000);
     Log("Settings reloaded (Conviction.Sync): Whistle=0x%X Modifier=0x%X Loudness=%d%% CooldownMs=%d Sound=%d",
         g_cfg.key, g_cfg.modifier, g_cfg.loudness, g_cfg.cooldownMs, g_cfg.sound);
     return 1;
@@ -489,6 +499,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
+    scc::InstallLevelGen();
     Log("Hooks installed");
     return TRUE;
 }
