@@ -8,7 +8,7 @@
 //             PlaySound (vtable +0x320: sound, slot 0, 0.0f, 0, 1, -1), here on Sam's pawn. The DareStudio bank
 //             has no human whistle; this is the only "whistle" sound the game has.
 //   * noise   AI event 0x14 AI_HEAR_WHISTLE. Vanilla broadcasts it (0x586161(ev, 1, 1, 0)) to everyone in range;
-//             v2 sends it with AIController::PostEvent 0x5121E3 (as ConvictionSmartAI does) to the NEAREST guard
+//             v2 sends it with AIController::PostEvent 0x5121E3 to the NEAREST guard
 //             only: living, perception on and taking events (warrior / undercover perception), within the row's
 //             fRange x Loudness + his pawn +0x860 (what CanPerceive allows) of Sam. Civilians are not told.
 //             Layout: type, location +0x08 (vanilla = camera +0x94), flags +0x28 = 1 | 2 if he is relaxed,
