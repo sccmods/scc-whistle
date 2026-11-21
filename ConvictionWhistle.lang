@@ -1,0 +1,301 @@
+# ConvictionWhistle: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=WHISTLE
+fr=SIFFLEMENT
+it=FISCHIO
+de=PFEIFEN
+es=SILBIDO
+nb=PLYSTRING
+nl=FLUITEN
+sv=VISSLING
+da=FLØJT
+ru=СВИСТ
+uk=СВИСТ
+zh=口哨
+
+en=A key that makes Sam whistle to lure the nearest guard.
+fr=Une touche qui fait siffler Sam pour attirer le garde le plus proche.
+it=Un tasto con cui Sam fischia per attirare la guardia più vicina.
+de=Eine Taste, mit der Sam pfeift, um die nächste Wache anzulocken.
+es=Una tecla con la que Sam silba para atraer al guardia más cercano.
+nb=En tast som får Sam til å plystre for å lokke til seg nærmeste vakt.
+nl=Een toets waarmee Sam fluit om de dichtstbijzijnde bewaker te lokken.
+sv=En tangent som får Sam att vissla för att locka till sig närmaste vakt.
+da=En tast, der får Sam til at fløjte for at lokke den nærmeste vagt.
+ru=Клавиша, по которой Sam свистит, чтобы подманить ближайшего охранника.
+uk=Клавіша, щоб Sam свиснув і приманив найближчого охоронця.
+zh=按下按键让 Sam 吹口哨，引诱最近的守卫。
+
+en=OPTIONS
+fr=OPTIONS
+it=OPZIONI
+de=OPTIONEN
+es=OPCIONES
+nb=ALTERNATIVER
+nl=OPTIES
+sv=ALTERNATIV
+da=INDSTILLINGER
+ru=ПАРАМЕТРЫ
+uk=ПАРАМЕТРИ
+zh=选项
+
+en=WHISTLE KEY
+fr=TOUCHE SIFFLER
+it=TASTO FISCHIO
+de=PFEIF-TASTE
+es=TECLA DE SILBIDO
+nb=PLYSTRETAST
+nl=TOETS FLUITEN
+sv=TANGENT: VISSLA
+da=FLØJTETAST
+ru=КЛАВИША СВИСТА
+uk=КЛАВІША СВИСТУ
+zh=口哨键
+
+en=Press in game to whistle.
+fr=En jeu, appuyez pour siffler.
+it=Premi in gioco per fischiare.
+de=Im Spiel drücken, um zu pfeifen.
+es=Púlsala en la partida para silbar.
+nb=Trykk i spillet for å plystre.
+nl=Druk in de game om te fluiten.
+sv=Tryck i spelet för att vissla.
+da=Tryk i spillet for at fløjte.
+ru=Нажмите в игре, чтобы свистнуть.
+uk=Натисніть у грі, щоб свиснути.
+zh=游戏中按下即可吹口哨。
+
+en=HOLD WITH
+fr=MAINTENIR AVEC
+it=TIENI PREMUTO
+de=ZUSATZTASTE
+es=MANTENER CON
+nb=HOLD SAMMEN MED
+nl=INGEDRUKT MET
+sv=HÅLL SAMTIDIGT
+da=HOLD SAMMEN MED
+ru=УДЕРЖИВАТЬ С
+uk=УТРИМУВАТИ З
+zh=组合键
+
+en=NONE
+fr=AUCUNE
+it=NESSUNO
+de=KEINE
+es=NINGUNA
+nb=INGEN
+nl=GEEN
+sv=INGEN
+da=INGEN
+ru=НЕТ
+uk=НЕМАЄ
+zh=无
+
+en=CTRL
+fr=CTRL
+it=CTRL
+de=CTRL
+es=CTRL
+nb=CTRL
+nl=CTRL
+sv=CTRL
+da=CTRL
+ru=CTRL
+uk=CTRL
+zh=CTRL
+
+en=SHIFT
+fr=SHIFT
+it=SHIFT
+de=SHIFT
+es=MAYÚS
+nb=SHIFT
+nl=SHIFT
+sv=SHIFT
+da=SHIFT
+ru=SHIFT
+uk=SHIFT
+zh=SHIFT
+
+en=ALT
+fr=ALT
+it=ALT
+de=ALT
+es=ALT
+nb=ALT
+nl=ALT
+sv=ALT
+da=ALT
+ru=ALT
+uk=ALT
+zh=ALT
+
+en=LEFT CTRL
+fr=CTRL GAUCHE
+it=CTRL SINISTRO
+de=CTRL LINKS
+es=CTRL IZQ.
+nb=VENSTRE CTRL
+nl=LINKER CTRL
+sv=VÄNSTER CTRL
+da=VENSTRE CTRL
+ru=ЛЕВЫЙ CTRL
+uk=ЛІВИЙ CTRL
+zh=左 CTRL
+
+en=RIGHT CTRL
+fr=CTRL DROIT
+it=CTRL DESTRO
+de=CTRL RECHTS
+es=CTRL DER.
+nb=HØYRE CTRL
+nl=RECHTER CTRL
+sv=HÖGER CTRL
+da=HØJRE CTRL
+ru=ПРАВЫЙ CTRL
+uk=ПРАВИЙ CTRL
+zh=右 CTRL
+
+en=LEFT SHIFT
+fr=SHIFT GAUCHE
+it=SHIFT SINISTRO
+de=SHIFT LINKS
+es=MAYÚS IZQ.
+nb=VENSTRE SHIFT
+nl=LINKER SHIFT
+sv=VÄNSTER SHIFT
+da=VENSTRE SHIFT
+ru=ЛЕВЫЙ SHIFT
+uk=ЛІВИЙ SHIFT
+zh=左 SHIFT
+
+en=RIGHT SHIFT
+fr=SHIFT DROIT
+it=SHIFT DESTRO
+de=SHIFT RECHTS
+es=MAYÚS DER.
+nb=HØYRE SHIFT
+nl=RECHTER SHIFT
+sv=HÖGER SHIFT
+da=HØJRE SHIFT
+ru=ПРАВЫЙ SHIFT
+uk=ПРАВИЙ SHIFT
+zh=右 SHIFT
+
+en=LEFT ALT
+fr=ALT GAUCHE
+it=ALT SINISTRO
+de=ALT LINKS
+es=ALT IZQ.
+nb=VENSTRE ALT
+nl=LINKER ALT
+sv=VÄNSTER ALT
+da=VENSTRE ALT
+ru=ЛЕВЫЙ ALT
+uk=ЛІВИЙ ALT
+zh=左 ALT
+
+en=RIGHT ALT
+fr=ALT DROIT
+it=ALT DESTRO
+de=ALT RECHTS
+es=ALT DER.
+nb=HØYRE ALT
+nl=RECHTER ALT
+sv=HÖGER ALT
+da=HØJRE ALT
+ru=ПРАВЫЙ ALT
+uk=ПРАВИЙ ALT
+zh=右 ALT
+
+en=Key you must hold with the whistle key.
+fr=Touche à maintenir avec la touche siffler.
+it=Tasto da tenere premuto con il tasto fischio.
+de=Taste, die du zur Pfeif-Taste halten musst.
+es=Tecla que debes mantener con la tecla de silbido.
+nb=Tast du må holde inne sammen med plystretasten.
+nl=Toets die je bij de fluittoets ingedrukt moet houden.
+sv=Tangent du måste hålla nere med visseltangenten.
+da=Tast, du skal holde sammen med fløjtetasten.
+ru=Клавиша, которую надо удерживать вместе с клавишей свиста.
+uk=Клавіша, яку треба утримувати разом із клавішею свисту.
+zh=使用口哨键时需同时按住的键。
+
+en=LOUDNESS
+fr=PUISSANCE
+it=VOLUME
+de=LAUTSTÄRKE
+es=VOLUMEN
+nb=LYDSTYRKE
+nl=LUIDHEID
+sv=LJUDSTYRKA
+da=LYDSTYRKE
+ru=ГРОМКОСТЬ
+uk=ГУЧНІСТЬ
+zh=响度
+
+en=How far away the guard can hear it. 100 = the sticky camera's range (13 m).
+fr=Distance à laquelle le garde peut l'entendre. 100 = portée de la caméra-glu (13 m).
+it=Da quanto lontano la guardia può sentirlo. 100 = portata della microcamera (13 m).
+de=Wie weit entfernt die Wache es hören kann. 100 = Reichweite der Haftkamera (13 m).
+es=Distancia a la que el guardia puede oírlo. 100 = el alcance de la cámara adhesiva (13 m).
+nb=Hvor langt unna vakten kan høre det. 100 = rekkevidden til det klebrige kameraet (13 m).
+nl=Hoe ver weg de bewaker het kan horen. 100 = het bereik van de kleefcamera (13 m).
+sv=Hur långt bort vakten kan höra den. 100 = klisterkamerans räckvidd (13 m).
+da=Hvor langt væk vagten kan høre det. 100 = klæbekameraets rækkevidde (13 m).
+ru=Как далеко охранник может его услышать. 100 = радиус липкой камеры (13 m).
+uk=Як далеко охоронець може його почути. 100 = дальність липкої камери (13 m).
+zh=守卫能听到的距离。100 = 粘性摄像头的范围（13 m）。
+
+en=COOLDOWN
+fr=DÉLAI
+it=INTERVALLO
+de=ABKLINGZEIT
+es=ESPERA
+nb=VENTETID
+nl=WACHTTIJD
+sv=VÄNTETID
+da=VENTETID
+ru=ПЕРЕРЫВ
+uk=ПЕРЕРВА
+zh=冷却
+
+en=Minimum time between two whistles.
+fr=Temps minimum entre deux sifflements.
+it=Tempo minimo tra due fischi.
+de=Mindestzeit zwischen zwei Pfiffen.
+es=Tiempo mínimo entre dos silbidos.
+nb=Minste tid mellom to plystringer.
+nl=Minimale tijd tussen twee keer fluiten.
+sv=Minsta tid mellan två visslingar.
+da=Mindste tid mellem to fløjt.
+ru=Наименьшее время между двумя свистами.
+uk=Мінімальний час між двома свистами.
+zh=两次口哨之间的最短间隔。
+
+en=SOUND
+fr=SON
+it=SUONO
+de=TON
+es=SONIDO
+nb=LYD
+nl=GELUID
+sv=LJUD
+da=LYD
+ru=ЗВУК
+uk=ЗВУК
+zh=声音
+
+en=Play the whistle sound.
+fr=Joue le son du sifflement.
+it=Riproduce il suono del fischio.
+de=Den Pfeifton abspielen.
+es=Reproduce el sonido del silbido.
+nb=Spill av plystrelyden.
+nl=Speel het fluitgeluid af.
+sv=Spela visselljudet.
+da=Afspil fløjtelyden.
+ru=Воспроизводить звук свиста.
+uk=Відтворювати звук свисту.
+zh=播放口哨声。
