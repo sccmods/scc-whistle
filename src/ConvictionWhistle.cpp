@@ -1,4 +1,6 @@
-// ConvictionWhistle - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionWhistle - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe retail
+// 1.04 and the Ubisoft Connect 2015 build). Addresses in comments are retail 1.04; the tables below give both
+// builds (scc::VA). Any other build: nothing is patched.
 //
 //   Whistle key   Sam whistles: the nearest guard in earshot comes to look where he was standing.
 //
@@ -44,21 +46,24 @@ using scc::ParseKey;
 using scc::GameIsForeground;
 using scc::CheckBytes;
 using scc::PatchSlot;
+using scc::PatchLock;
+using scc::VA;
 
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR)
+// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR): VA(retail 1.04, Ubisoft Connect 2015),
+// 0 on any other build
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_GameEngine = 0x010B7FEC;
+const DWORD VT_GameEngine = VA(0x010B7FEC, 0x010B8044);
 constexpr DWORD SLOT_Tick = 0x5C;                // void __thiscall(engine, float dt), ret 4
-constexpr DWORD FN_Tick = 0x0079F0D9;
+const DWORD FN_Tick = VA(0x0079F0D9, 0x0079F601);
 constexpr DWORD SLOT_LocalController = 0x128;    // APlayerController* __thiscall(engine)
-constexpr DWORD FN_LocalController = 0x00796F8A;
-constexpr DWORD G_NetSession = 0x0142DFC4;       // != 0: networked lockstep session
-constexpr DWORD FN_GetEngine = 0x00792C63;       // engine* __cdecl(); +0xD4 = co-op map
+const DWORD FN_LocalController = VA(0x00796F8A, 0x00797210);
+const DWORD G_NetSession = VA(0x0142DFC4, 0x0142F084);       // != 0: networked lockstep session
+const DWORD FN_GetEngine = VA(0x00792C63, 0x00792ECC);       // engine* __cdecl(); +0xD4 = co-op map
 constexpr DWORD ENG_Coop = 0xD4;
-constexpr DWORD FN_GetAIManager = 0x005817C7;    // AEAIManager* __cdecl()
+const DWORD FN_GetAIManager = VA(0x005817C7, 0x00581D3F);    // AEAIManager* __cdecl()
 constexpr DWORD AIM_LevelInfo = 0x130;
 constexpr DWORD LI_TimeSeconds = 0x688;
 constexpr DWORD AIM_Diversions = 0x5AC;          // rows, 0x38 bytes each, index class*256 + event
@@ -66,8 +71,8 @@ constexpr DWORD AIM_DiversionCount = 0x5B0;
 constexpr DWORD ROW_Size = 0x38;
 constexpr DWORD ROW_Range = 0x0C;
 constexpr int kSoldierClasses = 5;
-constexpr DWORD FN_Broadcast = 0x00586161;       // void __cdecl(event*, int, int queued, int): checked only
-constexpr DWORD FN_PostEvent = 0x005121E3;       // bool __thiscall(controller, event*, int queued, int)
+const DWORD FN_Broadcast = VA(0x00586161, 0x00586684);       // void __cdecl(event*, int, int queued, int): checked only
+const DWORD FN_PostEvent = VA(0x005121E3, 0x00512976);       // bool __thiscall(controller, event*, int queued, int)
 constexpr DWORD LI_AIPawns = 0xC64;              // TArray<pawn*> (data, count)
 constexpr DWORD PAWN_Flags6A = 0x6A;             // bit0: perception switched off
 constexpr DWORD PAWN_AIController = 0xA38;
@@ -76,13 +81,13 @@ constexpr DWORD CTRL_Pawn = 0x5D0;
 constexpr DWORD CTRL_Perception = 0x5E8;
 constexpr DWORD PER_Active = 0xA8;               // bit0: takes events
 constexpr DWORD PER_Mode = 0x568;                // 0 relaxed, 1 search, 2 combat
-constexpr DWORD VT_WarriorPerception = 0x0105094C;
-constexpr DWORD VT_UndercoverPerception = 0x01050B04;
-constexpr DWORD FN_FindObject = 0x0044E286;      // UObject* __cdecl(UClass*, UObject* outer, const char*, int exact)
-constexpr DWORD FN_CamWhistle = 0x0054C012;      // the sticky camera's whistle (only checked, never called)
-constexpr DWORD VT_PlayerPawn = 0x00FFF134;      // AEPlayerPawn
+const DWORD VT_WarriorPerception = VA(0x0105094C, 0x010509B4);
+const DWORD VT_UndercoverPerception = VA(0x01050B04, 0x01050B6C);
+const DWORD FN_FindObject = VA(0x0044E286, 0x0044EAE1);      // UObject* __cdecl(UClass*, UObject* outer, const char*, int exact)
+const DWORD FN_CamWhistle = VA(0x0054C012, 0x0054C821);      // the sticky camera's whistle (only checked, never called)
+const DWORD VT_PlayerPawn = VA(0x00FFF134, 0x00FFF16C);      // AEPlayerPawn
 constexpr DWORD SLOT_PlaySound = 0x320;          // int __thiscall(actor, USound*, BYTE slot, float, int, int, int), ret 0x18
-constexpr DWORD FN_PawnPlaySound = 0x00556576;
+const DWORD FN_PawnPlaySound = VA(0x00556576, 0x00556C42);
 constexpr DWORD SLOT_IsDead = 0x2D0;
 
 constexpr int EV_HearWhistle = 0x14;
@@ -96,26 +101,38 @@ const char* const kSound = "DareStudio.Play_Sfx_Gadget_sticky_cam_make_noise";
 const char* const kSoundCoop = "DareStudio.Play_Sfx_Gadget_sticky_cam_make_noise_coop";
 
 struct Sig {
-    DWORD va;
-    const char* hex;
+    DWORD va;            // address on the running build
+    const char* hex;     // expected bytes (retail 1.04)
+    const char* ubiHex;  // Ubisoft Connect 2015 bytes where they differ (call targets, globals), else nullptr
     const char* what;
 };
 const Sig kSigs[] = {
-    {FN_LocalController, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", "GetLocalController"},
-    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", "UGameEngine::Tick"},
-    {FN_GetEngine, "83 3D 78 21 3A 01 00 75 09 A1 70 23 3A 01 85 C0 75 05 A1 6C 23 3A 01 C3", "GetEngine"},
-    {FN_GetAIManager, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "AIManager accessor"},
-    {FN_Broadcast, "55 8B EC 83 EC 58 53 57 E8 59 B6 FF FF 8B D8 33", "AI event broadcast"},
-    {FN_FindObject, "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0", "StaticFindObject"},
+    {FN_LocalController, "8B 81 9C 01 00 00 56 33 F6 3B C6 75", nullptr, "GetLocalController"},
+    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", nullptr, "UGameEngine::Tick"},
+    {FN_GetEngine, "83 3D 78 21 3A 01 00 75 09 A1 70 23 3A 01 85 C0 75 05 A1 6C 23 3A 01 C3",
+     "83 3D 38 32 3A 01 00 75 09 A1 2C 34 3A 01 85 C0 75 05 A1 28 34 3A 01 C3", "GetEngine"},
+    {FN_GetAIManager, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3",
+     "E8 65 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "AIManager accessor"},
+    {FN_Broadcast, "55 8B EC 83 EC 58 53 57 E8 59 B6 FF FF 8B D8 33", "55 8B EC 83 EC 58 53 57 E8 AE B6 FF FF 8B D8 33",
+     "AI event broadcast"},
+    // Ubisoft Connect: longer, its first 14 bytes also start the 5-argument variant right after it
+    {FN_FindObject, "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0",
+     "55 8B EC 51 33 C0 83 7D 0C FF 57 0F 94 C0 6A 00 6A 00 8B F8 F7 D8 1B C0 F7 D0 23 45 0C 89 45 FC 8D 45 10 50 "
+     "8D 45 FC 50 E8 85 FD FF FF",
+     "StaticFindObject"},
     // camera whistle: GetEngine, +0xD4 test, then the sound fields +0x93C / +0x938
-    {FN_CamWhistle, "55 8B EC 83 EC 3C 53 56 8B D9 E8 42 6C 24 00 33 F6 39 B0 D4 00 00 00 8B CB 74 27 FF B3 3C 09 00", "camera whistle"},
+    {FN_CamWhistle, "55 8B EC 83 EC 3C 53 56 8B D9 E8 42 6C 24 00 33 F6 39 B0 D4 00 00 00 8B CB 74 27 FF B3 3C 09 00",
+     "55 8B EC 83 EC 3C 53 56 8B D9 E8 9C 66 24 00 33 F6 39 B0 D4 00 00 00 8B CB 74 27 FF B3 3C 09 00",
+     "camera whistle"},
     // ... and its broadcast of event 0x14 (layout reference for the event this plugin sends)
-    {0x0054C0B3, "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 95 A0 03 00 83 C4 10", "camera whistle broadcast"},
-    {FN_PostEvent, "55 8B EC 8B 89 E8 05 00 00 83 EC 10", "AIController::PostEvent (+0x5E8)"},
-    {0x006385AB, "8B 8E 68 0C 00 00", "LevelInfo+0xC68 AI pawn count"},
-    {0x006385C1, "8B 8E 64 0C 00 00", "LevelInfo+0xC64 AI pawns"},
-    {0x006385E2, "F6 80 A8 00 00 00 01", "perception+0xA8 bit0 active"},
-    {FN_PawnPlaySound, "55 8B EC 53 56 8B F1 F6 46 5C 01 57 0F 85 BB 00", "pawn PlaySound"},
+    {VA(0x0054C0B3, 0x0054C8C2), "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 95 A0 03 00 83 C4 10",
+     "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 A9 9D 03 00 83 C4 10",
+     "camera whistle broadcast"},
+    {FN_PostEvent, "55 8B EC 8B 89 E8 05 00 00 83 EC 10", nullptr, "AIController::PostEvent (+0x5E8)"},
+    {VA(0x006385AB, 0x0063876E), "8B 8E 68 0C 00 00", nullptr, "LevelInfo+0xC68 AI pawn count"},
+    {VA(0x006385C1, 0x00638784), "8B 8E 64 0C 00 00", nullptr, "LevelInfo+0xC64 AI pawns"},
+    {VA(0x006385E2, 0x006387A5), "F6 80 A8 00 00 00 01", nullptr, "perception+0xA8 bit0 active"},
+    {FN_PawnPlaySound, "55 8B EC 53 56 8B F1 F6 46 5C 01 57 0F 85 BB 00", nullptr, "pawn PlaySound"},
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -433,10 +450,26 @@ void __fastcall Hook_Tick(BYTE* eng, void* edx, float dt) {
 // ---------------------------------------------------------------------------------------------
 // Install
 // ---------------------------------------------------------------------------------------------
+// The shared map-load counter (scc::LevelGen) on both builds. scc::InstallLevelGen hooks the retail call
+// (0x7A186A -> 0x795364); on the Ubisoft Connect build the same LoadMap call, 0x10 bytes before the viewport
+// layout call, is 0x7A1D92 -> 0x7955A6. Same shared block and flag, so the first mod to hook serves all.
+bool InstallLevelGenAnyBuild() {
+    if (scc::GameBuild() != scc::BUILD_UBI2015) return scc::InstallLevelGen();
+    scc::LevelShared* s = scc::LevelBlock();
+    if (!s) return false;
+    if (s->hooked) return true;
+    PatchLock lock;
+    if (s->hooked) return true;
+    int r = scc::ChainCall5(0x007A1D92, 0x007955A6, reinterpret_cast<void*>(&scc::LevelLoadStub), &scc::g_levelNext);
+    if (r > 0) s->hooked = 1;
+    return r > 0;
+}
+
 bool Install() {
     bool ok = true;
+    bool ubi = scc::GameBuild() == scc::BUILD_UBI2015;
     for (const Sig& s : kSigs)
-        if (!CheckBytes(s.va, s.hex)) {
+        if (!s.va || !CheckBytes(s.va, ubi && s.ubiHex ? s.ubiHex : s.hex)) {
             Log("Signature mismatch at %08lX (%s)", s.va, s.what);
             ok = false;
         }
@@ -495,11 +528,13 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     g_pid = GetCurrentProcessId();
     Log("ConvictionWhistle 2 loaded: Whistle=0x%X Modifier=0x%X Loudness=%d%% CooldownMs=%d Sound=%d",
         g_cfg.key, g_cfg.modifier, g_cfg.loudness, g_cfg.cooldownMs, g_cfg.sound);
-    if (!Install()) {
+    int build = scc::GameBuild();
+    Log("Game build: %s", scc::BuildName(build));
+    if (build == scc::BUILD_UNKNOWN || !Install()) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
-    scc::InstallLevelGen();
+    InstallLevelGenAnyBuild();
     Log("Hooks installed");
     return TRUE;
 }
