@@ -534,7 +534,8 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Unsupported game build; nothing was changed");
         return TRUE;
     }
-    InstallLevelGenAnyBuild();
+    if (!InstallLevelGenAnyBuild() && build == scc::BUILD_UBI2015)
+        Log("Map load counter not hooked (%08X); the cached sounds are not dropped after a map load", 0x007A1D92);
     Log("Hooks installed");
     return TRUE;
 }
