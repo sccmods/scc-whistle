@@ -124,10 +124,10 @@ const Sig kSigs[] = {
     {FN_CamWhistle, "55 8B EC 83 EC 3C 53 56 8B D9 E8 42 6C 24 00 33 F6 39 B0 D4 00 00 00 8B CB 74 27 FF B3 3C 09 00",
      "55 8B EC 83 EC 3C 53 56 8B D9 E8 9C 66 24 00 33 F6 39 B0 D4 00 00 00 8B CB 74 27 FF B3 3C 09 00",
      "camera whistle"},
-    // ... and its broadcast of event 0x14 (layout reference for the event this plugin sends)
-    {VA(0x0054C0B3, 0x0054C8C2), "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 95 A0 03 00 83 C4 10",
-     "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 A9 9D 03 00 83 C4 10",
-     "camera whistle broadcast"},
+    // ... and its broadcast of event 0x14 (layout reference for the event this plugin sends). The call
+    // target is not checked: SoundMask redirects this call.
+    {VA(0x0054C0B3, 0x0054C8C2), "6A 00 6A 01 8D 45 C4 6A 01 50 89 5D D8 C7 45 C4 14 00 00 00 E8 ?? ?? ?? ?? 83 C4 10",
+     nullptr, "camera whistle broadcast"},
     {FN_PostEvent, "55 8B EC 8B 89 E8 05 00 00 83 EC 10", nullptr, "AIController::PostEvent (+0x5E8)"},
     {VA(0x006385AB, 0x0063876E), "8B 8E 68 0C 00 00", nullptr, "LevelInfo+0xC68 AI pawn count"},
     {VA(0x006385C1, 0x00638784), "8B 8E 64 0C 00 00", nullptr, "LevelInfo+0xC64 AI pawns"},
@@ -530,8 +530,12 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         g_cfg.key, g_cfg.modifier, g_cfg.loudness, g_cfg.cooldownMs, g_cfg.sound);
     int build = scc::GameBuild();
     Log("Game build: %s", scc::BuildName(build));
-    if (build == scc::BUILD_UNKNOWN || !Install()) {
+    if (build == scc::BUILD_UNKNOWN) {
         Log("Unsupported game build; nothing was changed");
+        return TRUE;
+    }
+    if (!Install()) {
+        Log("Not installed; nothing was changed");
         return TRUE;
     }
     if (!InstallLevelGenAnyBuild() && build == scc::BUILD_UBI2015)
