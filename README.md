@@ -2,7 +2,7 @@
 
 A key that makes Sam whistle to lure the nearest guard.
 
-Co-op: both players need it (it is part of the CO-OP CODE).
+Solo only: disabled during a networked session and excluded from the co-op code.
 
 Game versions: retail 1.04 and Ubisoft Connect. On any other version it changes nothing (see its log).
 
