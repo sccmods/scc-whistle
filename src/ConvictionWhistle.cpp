@@ -454,7 +454,7 @@ void __fastcall Hook_Tick(BYTE* eng, void* edx, float dt) {
 // (0x7A186A -> 0x795364); on the Ubisoft Connect build the same LoadMap call, 0x10 bytes before the viewport
 // layout call, is 0x7A1D92 -> 0x7955A6. Same shared block and flag, so the first mod to hook serves all.
 bool InstallLevelGenAnyBuild() {
-    if (scc::GameBuild() != scc::BUILD_UBI2015) return scc::InstallLevelGen();
+    if (!scc::UbiLayout()) return scc::InstallLevelGen();
     scc::LevelShared* s = scc::LevelBlock();
     if (!s) return false;
     if (s->hooked) return true;
@@ -467,7 +467,7 @@ bool InstallLevelGenAnyBuild() {
 
 bool Install() {
     bool ok = true;
-    bool ubi = scc::GameBuild() == scc::BUILD_UBI2015;
+    bool ubi = scc::UbiLayout();
     for (const Sig& s : kSigs)
         if (!s.va || !CheckBytes(s.va, ubi && s.ubiHex ? s.ubiHex : s.hex)) {
             Log("Signature mismatch at %08lX (%s)", s.va, s.what);
@@ -538,7 +538,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         Log("Not installed; nothing was changed");
         return TRUE;
     }
-    if (!InstallLevelGenAnyBuild() && build == scc::BUILD_UBI2015)
+    if (!InstallLevelGenAnyBuild() && scc::UbiLayout(build))
         Log("Map load counter not hooked (%08X); the cached sounds are not dropped after a map load", 0x007A1D92);
     Log("Hooks installed");
     return TRUE;
